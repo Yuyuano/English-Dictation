@@ -1,0 +1,264 @@
+/* Dictation page: centered quiz card + result screen. */
+
+.dictation-page .page__body {
+  min-height: 0;
+}
+
+.dictation-page__center {
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: var(--space-l) var(--space-xl) var(--space-2xl);
+}
+
+/* ---------- quiz card ---------- */
+.dictation-card {
+  width: min(640px, 100%);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-xl) var(--space-2xl) var(--space-l);
+  background: var(--surface-card);
+  border-color: var(--stroke-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.dictation-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  color: var(--text-tertiary);
+}
+
+.dictation-card__lib {
+  max-width: 220px;
+}
+
+.dictation-card__speech {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+}
+
+.dictation-card__progress {
+  margin-top: calc(var(--space-xs) * -1);
+}
+
+.dictation-card__prompt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  padding: var(--space-l) 0 var(--space-m);
+  text-align: center;
+}
+
+.dictation-card__meaning {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dictation-card__history {
+  color: var(--text-tertiary);
+}
+
+.dictation-card__replay {
+  height: 36px;
+  margin-top: var(--space-xs);
+}
+
+.dictation-card__replay[data-speaking="true"] {
+  border-color: var(--accent-border);
+  color: var(--accent-fg);
+  box-shadow: var(--shadow-speaking);
+}
+
+.dictation-card__input {
+  height: 44px;
+  font-size: 18px;
+  line-height: 24px;
+  padding: 0 var(--space-m);
+  text-align: left;
+}
+
+.dictation-card__input[data-shake="true"] {
+  animation: shake var(--duration-fast) var(--ease-easy-ease-max);
+}
+
+.dictation-card__feedback {
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dictation-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--stroke-divider);
+}
+
+/* ---------- result ---------- */
+.dictation-result {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+  background: var(--surface-card);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  animation: page-in var(--duration-gentle) var(--ease-decelerate-mid);
+}
+
+.dictation-result__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+}
+
+.dictation-result__score {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-top: var(--space-s);
+}
+
+.dictation-result__score-unit {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.dictation-result__bar {
+  width: min(360px, 100%);
+}
+
+.dictation-result__verdict {
+  color: var(--text-secondary);
+}
+
+.dictation-result__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(96px, 1fr));
+  gap: var(--space-2xl);
+  margin: var(--space-s) 0 var(--space-xs);
+}
+
+.dictation-result__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dictation-result__stat-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dictation-result__stat-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+}
+
+.dictation-result__wrong {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-s);
+}
+
+.dictation-result__wrong-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dictation-result__wrong-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.dictation-result__wrong-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  height: var(--size-row-word);
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  animation: fade-in var(--duration-slow) var(--ease-decelerate-mid) forwards;
+}
+
+.dictation-result__wrong-row:hover {
+  background: var(--surface-hover);
+}
+
+.dictation-result__wrong-word {
+  flex: none;
+  width: 168px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dictation-result__wrong-meaning {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dictation-result__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .dictation-page__center {
+    padding: var(--space-m);
+  }
+
+  .dictation-card {
+    padding: var(--space-l);
+  }
+}

@@ -1,0 +1,56 @@
+[package]
+name = "english-dictation"
+version = "3.0.0"
+description = "English Dictation — offline English dictation trainer (Rust + Tauri v2 + React)"
+authors = ["Yuyuan"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+name = "english_dictation_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2.0.21"
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+
+[target.'cfg(windows)'.dependencies]
+# Pinned to the same version Tauri/wry resolve (see Cargo.lock) so the HWND type
+# shared with tauri::WebviewWindow::hwnd() is identical.
+windows = { version = "=0.62.2", features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Media_Core",
+  "Media_SpeechSynthesis",
+  "Storage_Streams",
+  "Win32_System_Com",
+  "Win32_System_WinRT",
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Media_Speech",
+] }
+windows-future = "0.3.2"
+rodio = { version = "=0.23.0", default-features = false, features = ["playback", "wav", "mp3"] }
+window-vibrancy = "0.8.1"
+# Online TTS: Edge read-aloud WebSocket + Google/custom HTTP (see docs/tts-online-design.md §9).
+tungstenite = { version = "0.30", features = ["native-tls"] }
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+tempfile = "3"

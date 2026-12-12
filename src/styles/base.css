@@ -1,0 +1,393 @@
+/* =========================================================
+   English Dictation · Base layer
+   Reset、窗口根容器、焦点规范、滚动条、排版工具类、关键帧。
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--text-primary);
+  accent-color: var(--accent-fill);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  transition: color var(--duration-normal) var(--ease-easy-ease);
+}
+
+::selection {
+  background: var(--accent-subtle);
+  color: var(--text-primary);
+}
+
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+}
+
+button {
+  cursor: default;
+}
+
+a {
+  color: var(--accent-fg);
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+img {
+  display: block;
+}
+
+/* ---------- 焦点规范（§7.2） ---------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--stroke-focus-outer);
+  outline-offset: 1px;
+  box-shadow: inset 0 0 0 1px var(--stroke-focus-inner);
+}
+
+/* 列表行贴边时用负 offset，避免被容器裁切 */
+.list-row:focus-visible,
+.nav-item:focus-visible,
+.stat-row:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- 窗口根容器 ----------
+   透明窗口：scrim 叠在 OS 级 Acrylic 之上；圆角裁剪 + 1px 内边缘。 */
+
+/* 浏览器预览没有 OS 亚克力，用主题 token 画一层浅色壁纸，保证浅色默认下
+   仍然能预览“半透明窗口叠在桌面上”的层次（真实桌面应用不加载这段背景）。 */
+:root[data-preview="true"] {
+  background-color: var(--surface-window-fallback);
+  background-image:
+    radial-gradient(
+      1100px 780px at 18% 8%,
+      color-mix(in srgb, var(--accent-fill) 12%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 700px at 82% 20%,
+      color-mix(in srgb, var(--success-fg) 8%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      1300px 900px at 55% 112%,
+      color-mix(in srgb, var(--accent-fg) 10%, transparent),
+      transparent 66%
+    );
+  background-attachment: fixed;
+}
+
+.app-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-window);
+  border: 1px solid var(--stroke-inner-edge);
+  background: var(--surface-window);
+  transition: background-color var(--duration-normal) var(--ease-easy-ease);
+}
+
+/* 最大化时由前端标记，取消圆角/内边缘（§9.7） */
+html[data-maximized="true"] .app-window {
+  border-radius: 0;
+  border-color: transparent;
+}
+
+/* 无 OS 亚克力时：纯色 + 噪点，保证不出现透明空洞 */
+html[data-material="fallback"] .app-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--noise-url);
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: var(--noise-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 内容层高于噪点/背景 */
+.app-window > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 滚动条（§5.5） ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-active);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------- 排版工具类（§3.2） ---------- */
+.t-display-40 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-title-28 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.t-title-20 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.t-subtitle-16 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.t-body {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.t-body-strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.t-dense {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.t-dense-strong {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.t-caption {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.t-caption-strong {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.t-micro {
+  font-family: var(--font-small);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.01em;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.t-tertiary {
+  color: var(--text-tertiary);
+}
+
+.t-secondary {
+  color: var(--text-secondary);
+}
+
+.t-truncate {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.t-break {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 关键帧（只允许规范内动效） ---------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes speaking-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* 拖拽区 */
+[data-tauri-drag-region] {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}

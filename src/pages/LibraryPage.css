@@ -1,0 +1,214 @@
+/* Library page: switcher column + virtualized word list. */
+
+.library-page .page__body {
+  min-height: 0;
+}
+
+.library-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.library-layout--empty {
+  display: grid;
+  place-items: center;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--stroke-divider);
+  margin: 0 var(--space-xs);
+}
+
+.btn--danger-icon:hover {
+  color: var(--danger-fg);
+  background: var(--danger-bg);
+}
+
+/* ---------- left: library switcher ---------- */
+.library-list {
+  width: 232px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-card-hover);
+  border-right: 1px solid var(--stroke-divider);
+}
+
+.library-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-l) var(--space-m) var(--space-s);
+}
+
+.library-list__scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 6px var(--space-s);
+}
+
+.library-row {
+  width: 100%;
+  height: var(--size-row-library);
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: 0 var(--space-s);
+  border-radius: var(--radius-md);
+  text-align: left;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--duration-faster) var(--ease-easy-ease),
+    color var(--duration-faster) var(--ease-easy-ease);
+}
+
+.library-row:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.library-row[aria-current="true"] {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+
+.library-row[aria-current="true"]:hover {
+  background: var(--surface-selected-hover);
+}
+
+.library-row__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  background: var(--accent-subtle);
+  color: var(--accent-fg);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  flex: none;
+  overflow: hidden;
+  transition:
+    background-color var(--duration-faster) var(--ease-easy-ease),
+    color var(--duration-faster) var(--ease-easy-ease);
+}
+
+.library-row[aria-current="true"] .library-row__mark {
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+}
+
+.library-row__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.library-row__name {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.library-row__meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.library-list__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  border-top: 1px solid var(--stroke-divider);
+}
+
+/* ---------- right: word list ---------- */
+.library-words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-panel-solid);
+}
+
+.library-words__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m) var(--space-l);
+  border-bottom: 1px solid var(--stroke-divider);
+}
+
+.library-words__toolbar .search {
+  flex: 1;
+  max-width: 380px;
+}
+
+.library-words__scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.library-words__virtual {
+  position: relative;
+  width: 100%;
+}
+
+.library-words__virtual-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.library-word {
+  height: var(--size-row-word);
+}
+
+.library-word__term {
+  flex: none;
+  width: 190px;
+  font-weight: 600;
+}
+
+.library-word[data-selected="true"] .library-word__term {
+  color: var(--text-primary);
+}
+
+.library-word .list-row__actions {
+  margin-left: var(--space-xs);
+}
+
+.library-words__message {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+  padding: var(--space-3xl);
+}
+
+.library-words__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  border-top: 1px solid var(--stroke-divider);
+}
+
+.library-words__footer .t-caption {
+  white-space: nowrap;
+}

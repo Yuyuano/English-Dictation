@@ -1,0 +1,28 @@
+# Reference clone of the legacy Python project (kept outside version control)
+/upstream/
+
+# Node / build outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Tauri / Rust
+/src-tauri/target/
+/src-tauri/gen/
+
+# DSH runtime artifacts
+.dsh/
+*.log
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Local data / screenshots scratch (docs/screenshots is tracked)
+/screenshots/
+
+# Python helper caches (scripts/seed-stats.py etc.)
+__pycache__/
+*.pyc
