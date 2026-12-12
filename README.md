@@ -9,6 +9,16 @@
 >
 > 旧版 Python 实现已归档到分支 [`archive/python-legacy`](https://github.com/Yuyuano/English-Dictation/tree/archive/python-legacy)（Git 标签 `python` 同时保留），`main` 分支为当前 Rust/Tauri v3.1 版本。
 
+## 下载
+
+- **最新版（推荐）**：[Releases · English Dictation](https://github.com/Yuyuano/English-Dictation/releases/latest)
+  - `EnglishDictation_<version>_x64-setup.exe`：NSIS 安装包（按用户安装，无需管理员）
+  - `EnglishDictation_<version>_x64-portable.exe`：免安装单文件（依赖系统 WebView2，Win11 自带）
+  - `SHA256SUMS.txt`：SHA-256 校验和
+- **旧版 Python 实现**：[`archive/python-legacy`](https://github.com/Yuyuano/English-Dictation/tree/archive/python-legacy) 分支 / `python` 标签
+
+未做代码签名，首次运行可能触发 SmartScreen 提示，选择「更多信息 → 仍要运行」即可。
+
 ![词库页](docs/screenshots/library.png)
 
 ## 特性
