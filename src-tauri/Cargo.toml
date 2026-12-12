@@ -1,6 +1,6 @@
 [package]
 name = "english-dictation"
-version = "3.0.0"
+version = "3.1.0"
 description = "English Dictation — offline English dictation trainer (Rust + Tauri v2 + React)"
 authors = ["Yuyuan"]
 license = "MIT"

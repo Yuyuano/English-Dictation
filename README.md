@@ -1,5 +1,8 @@
 # English Dictation · 英语听写练习
 
+[![CI](https://github.com/Yuyuano/English-Dictation/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuyuano/English-Dictation/actions/workflows/ci.yml)
+[![Release](https://github.com/Yuyuano/English-Dictation/actions/workflows/release.yml/badge.svg)](https://github.com/Yuyuano/English-Dictation/releases/latest)
+
 英语单词听写工具：选词库 → TTS 朗读 → 拼写 → 即时反馈 → 按「词库 × 单词」累计正确率。基于 **Rust + Tauri v2 + React 19** 重写，Windows 11 原生窗口 + 浅色 Fluent 2 设计（默认主题），**开箱即用的免费 Neural 语音**（微软 Edge 在线，断网/失败自动回退 Windows 离线语音）。
 
 > 本项目是对 [Yuyuano/English-Dictation](https://github.com/Yuyuano/English-Dictation)（Python + PySide6）的彻底重构：领域逻辑迁到 Rust、UI 重做、修复上游全部可确认缺陷并补齐缺失能力。缺陷清单见 [`docs/bug-audit.md`](docs/bug-audit.md)。
